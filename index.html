@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qahua Coffee Consultancy | From Origin to Excellence</title>
+<meta name="description" content="Everything you need to know about coffee, from seed to cup. Farming, roasting, grinding and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --bg:#faf6f0;
+    --white:#ffffff;
+    --dark:#241710;
+    --dark-2:#3b2618;
+    --text:#4a3b32;
+    --muted:#85766b;
+    --primary:#c8602b;
+    --primary-dark:#a64c1e;
+    --accent:#e9c46a;
+    --soft:#f3e8da;
+    --border:#eadfd1;
+    --shadow:0 10px 30px rgba(36,23,16,.08);
+    --shadow-lg:0 24px 50px rgba(36,23,16,.16);
+    --radius:20px;
+    --max-width:1200px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;color:var(--dark);line-height:1.2}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.container{width:min(92%,var(--max-width));margin:auto}
+.section{padding:80px 0}
+
+.section-title{text-align:center;margin-bottom:48px}
+.section-title span{color:var(--primary);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:2px}
+.section-title h2{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:10px 0}
+.section-title p{color:var(--muted);max-width:620px;margin:0 auto}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 26px;border-radius:999px;border:1px solid transparent;cursor:pointer;font:inherit;font-weight:600;transition:.3s ease}
+.btn-primary{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(200,96,43,.3)}
+.btn-primary:hover{background:var(--primary-dark);transform:translateY(-2px)}
+.btn-outline{background:transparent;color:var(--dark);border-color:var(--dark)}
+.btn-outline:hover{background:var(--dark);color:#fff}
+.btn-sm{padding:9px 18px;font-size:14px}
+
+/* Progress bar */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--primary),var(--accent));z-index:2000}
+
+/* Header */
+.header{position:sticky;top:0;z-index:1000;background:rgba(250,246,240,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:'Fraunces',serif;font-size:1.55rem;font-weight:800;color:var(--dark)}
+.logo span{color:var(--primary)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{color:var(--muted);font-weight:600;font-size:15px;padding:8px 16px;border-radius:999px;transition:.3s}
+.nav-links a:hover,.nav-links a.active{color:var(--primary);background:var(--soft)}
+.menu-btn{display:none;background:transparent;border:0;font-size:1.8rem;cursor:pointer;color:var(--dark);line-height:1}
+
+/* Hero */
+.hero{padding:70px 0 60px;position:relative}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,rgba(233,196,106,.35),transparent 45%),radial-gradient(circle at 5% 90%,rgba(200,96,43,.12),transparent 40%);pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+.eyebrow{display:inline-block;padding:8px 16px;border-radius:999px;background:var(--soft);color:var(--primary);font-weight:700;font-size:13px;letter-spacing:.5px;margin-bottom:20px;border:1px solid var(--border)}
+.hero h1{font-size:clamp(2.4rem,5vw,4.3rem);margin-bottom:20px;letter-spacing:-.02em}
+.hero h1 em{font-style:normal;color:var(--primary)}
+.hero p{color:var(--muted);font-size:1.1rem;max-width:560px;margin-bottom:30px}
+.hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero-stats{display:flex;gap:36px;margin-top:40px;flex-wrap:wrap}
+.hero-stats strong{display:block;font-family:'Fraunces',serif;font-size:1.8rem;color:var(--dark)}
+.hero-stats small{color:var(--muted);font-size:13px}
+
+.hero-card{background:var(--white);border:1px solid var(--border);border-radius:32px;padding:16px;box-shadow:var(--shadow-lg);position:relative;transform:rotate(1.5deg);transition:.4s}
+.hero-card:hover{transform:rotate(0)}
+.hero-card .thumb{height:500px;border-radius:24px}
+.floating-badge{position:absolute;left:-24px;bottom:36px;background:var(--dark);color:#fff;padding:16px 22px;border-radius:16px;box-shadow:var(--shadow-lg)}
+.floating-badge small{display:block;color:var(--accent);margin-bottom:2px;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+
+/* Image with fallback */
+.thumb{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--dark-2),var(--primary));display:grid;place-items:center}
+.thumb::before{content:attr(data-emoji);font-size:3.5rem;opacity:.85}
+.thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.card:hover .thumb img{transform:scale(1.06)}
+
+/* Cards */
+.card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:.35s}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+.card-body{padding:24px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--muted);font-size:13px;margin-bottom:12px}
+.tag{display:inline-block;padding:5px 12px;border-radius:999px;background:var(--soft);color:var(--primary);font-size:12px;font-weight:700;margin-bottom:12px;text-transform:uppercase;letter-spacing:.5px}
+.card-body h3{font-size:1.35rem;margin-bottom:10px}
+.card-body p{color:var(--muted);margin-bottom:18px;font-size:.97rem}
+.read-more{color:var(--primary);font-weight:700;font-size:14px;display:inline-flex;gap:6px;align-items:center;transition:.3s}
+.read-more:hover{gap:12px}
+
+/* Featured */
+.featured-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:24px}
+.featured-main .thumb{height:340px}
+.featured-main h3{font-size:1.8rem}
+.side-posts{display:grid;gap:18px;align-content:start}
+.mini-post{display:grid;grid-template-columns:120px 1fr;gap:16px;align-items:center;padding:14px}
+.mini-post .thumb{height:104px;border-radius:14px}
+.mini-post .thumb::before{font-size:2rem}
+.mini-post h4{font-size:1.02rem;margin:4px 0}
+.mini-post small{color:var(--muted)}
+.mini-post .tag{margin-bottom:0;padding:3px 10px;font-size:11px}
+
+/* Articles */
+.blog-layout{display:grid;grid-template-columns:2fr .9fr;gap:30px;align-items:start}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px}
+.chip{padding:9px 18px;border-radius:999px;border:1px solid var(--border);background:var(--white);font:inherit;font-weight:600;font-size:14px;color:var(--text);cursor:pointer;transition:.3s}
+.chip:hover{border-color:var(--primary);color:var(--primary)}
+.chip.active{background:var(--primary);border-color:var(--primary);color:#fff}
+.posts-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.post-card .thumb{height:210px}
+.post-card h3{font-size:1.2rem}
+.empty{display:none;text-align:center;padding:50px 20px;color:var(--muted);background:var(--white);border:1px dashed var(--border);border-radius:var(--radius)}
+.empty.show{display:block}
+
+/* Sidebar */
+.sidebar{display:grid;gap:22px;position:sticky;top:100px}
+.sidebar-widget{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px}
+.sidebar-widget h3{margin-bottom:16px;font-size:1.15rem}
+.search-box input{width:100%;padding:13px 18px;border:1px solid var(--border);border-radius:999px;outline:none;font:inherit;font-size:15px;background:var(--bg);transition:.3s}
+.search-box input:focus{border-color:var(--primary);box-shadow:0 0 0 4px rgba(200,96,43,.12);background:#fff}
+.category-list li{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--soft);font-weight:600;cursor:pointer;transition:.3s}
+.category-list li:last-child{border-bottom:none}
+.category-list li:hover{color:var(--primary);padding-left:6px}
+.category-list span{background:var(--soft);color:var(--muted);font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px}
+.popular-posts{display:grid;gap:16px}
+.popular-post{display:grid;grid-template-columns:70px 1fr;gap:14px;align-items:center}
+.popular-post .thumb{height:70px;border-radius:12px}
+.popular-post .thumb::before{font-size:1.5rem}
+.popular-post h4{font-size:.95rem;margin-bottom:2px}
+.popular-post small{color:var(--muted)}
+.tags-wrap{display:flex;gap:10px;flex-wrap:wrap}
+.tags-wrap a{padding:8px 14px;border-radius:999px;background:var(--soft);font-size:13px;font-weight:600;transition:.3s}
+.tags-wrap a:hover{background:var(--primary);color:#fff}
+
+/* Newsletter */
+.newsletter{background:var(--dark);color:#fff;border-radius:32px;padding:64px 30px;text-align:center;position:relative;overflow:hidden}
+.newsletter::before,.newsletter::after{content:"";position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(200,96,43,.5),transparent 70%)}
+.newsletter::before{width:380px;height:380px;top:-160px;left:-100px}
+.newsletter::after{width:300px;height:300px;bottom:-140px;right:-60px}
+.newsletter>*{position:relative}
+.newsletter h2{font-size:clamp(1.8rem,4vw,2.8rem);color:#fff;margin-bottom:14px}
+.newsletter p{color:#d9c8ba;max-width:560px;margin:0 auto 28px}
+.newsletter-form{max-width:560px;margin:auto;display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.newsletter-form input{flex:1 1 240px;padding:15px 22px;border-radius:999px;border:2px solid transparent;outline:none;font:inherit;font-size:15px}
+.newsletter-form input:focus{border-color:var(--accent)}
+#newsletterMessage{display:none;margin:18px auto 0;font-weight:600;color:var(--accent)}
+#newsletterMessage.error{color:#ffb4a2}
+
+/* Footer */
+.footer{background:var(--dark);color:#cdbcae;padding:70px 0 30px;margin-top:40px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:36px;margin-bottom:40px}
+.footer h3,.footer h4{color:#fff;margin-bottom:16px}
+.footer p,.footer li,.footer a{color:#b6a392;font-size:15px}
+.footer a:hover{color:var(--accent)}
+.footer-links{display:grid;gap:10px}
+.socials{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.08);color:#fff;font-weight:700;font-size:14px;transition:.3s}
+.socials a:hover{background:var(--primary);color:#fff;transform:translateY(-3px)}
+.footer-bottom{text-align:center;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);color:#9c8a7b;font-size:14px}
+
+/* Back to top */
+.to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--primary);color:#fff;font-size:1.3rem;cursor:pointer;box-shadow:var(--shadow-lg);opacity:0;visibility:hidden;transform:translateY(10px);transition:.3s;z-index:900}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+
+/* Reveal (only active when JS runs) */
+.js .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.js .reveal.show{opacity:1;transform:none}
+.hidden{display:none!important}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* Responsive */
+@media(max-width:1024px){
+    .hero-grid,.featured-grid,.blog-layout,.footer-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr 1fr}
+    .sidebar{position:static}
+    .hero-card{transform:none;max-width:520px}
+    .floating-badge{left:20px}
+}
+@media(max-width:768px){
+    .section{padding:60px 0}
+    .menu-btn{display:block}
+    .nav-links{position:absolute;top:76px;left:0;width:100%;background:rgba(250,246,240,.98);flex-direction:column;align-items:stretch;padding:14px 4%;border-bottom:1px solid var(--border);display:none}
+    .nav-links.show{display:flex}
+    .hero-card .thumb{height:360px}
+    .posts-grid{grid-template-columns:1fr}
+    .footer-grid{grid-template-columns:1fr}
+}
+@media(max-width:520px){
+    .hero-actions{flex-direction:column;align-items:stretch}
+    .mini-post{grid-template-columns:90px 1fr}
+    .mini-post .thumb{height:90px}
+    .newsletter{padding:44px 20px}
+}
+</style>
+</head>
+
+<body>
+<div class="progress" id="progress"></div>
+
+<header class="header">
+    <div class="container nav">
+        <a href="#home" class="logo">Qahua <span>Coffee</span></a>
+        <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false">&#9776;</button>
+        <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+            <a href="#home" class="active">Home</a>
+            <a href="#featured">Featured</a>
+            <a href="#articles">Articles</a>
+            <a href="#newsletter">Newsletter</a>
+            <a href="#footer">Contact</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-content reveal">
+                <span class="eyebrow">&#9749; From origin to excellence</span>
+                <h1>A guide to <em>knowing</em> your coffee</h1>
+                <p>Everything you need to know about coffee, from the seed in the soil to your favourite cup at your best coffee spot.</p>
+                <div class="hero-actions">
+                    <a href="#articles" class="btn btn-primary">Explore Articles &rarr;</a>
+                    <a href="#newsletter" class="btn btn-outline">Join Newsletter</a>
+                </div>
+                <div class="hero-stats">
+                    <div><strong>35+</strong><small>Expert articles</small></div>
+                    <div><strong>4</strong><small>Coffee topics</small></div>
+                    <div><strong>Weekly</strong><small>Fresh insights</small></div>
+                </div>
+            </div>
+            <div class="hero-card reveal">
+                <div class="thumb" data-emoji="&#9749;">
+                    <img src="./assets/cherry.jpg" alt="Qahua Coffee emblem" onerror="this.remove()">
+                </div>
+                <div class="floating-badge">
+                    <small>Featured Topic</small>
+                    <strong>How to know good coffee beans</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="section" id="featured">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>Featured Posts</span>
+                <h2>Top stories you should not miss</h2>
+                <p>Check what farmers are saying about the coffee industry</p>
+            </div>
+
+            <div class="featured-grid">
+                <article class="card featured-main reveal">
+                    <div class="thumb" data-emoji="&#127807;">
+                        <img src="./assets/farm.jpg" alt="Coffee farm" loading="lazy" onerror="this.remove()">
+                    </div>
+                    <div class="card-body">
+                        <span class="tag">Farm</span>
+                        <div class="meta"><span>&#128197; March 4, 2026</span><span>&#9201; 15 min read</span><span>&#128100; By Admin</span></div>
+                        <h3>How modern farmers manage coffee</h3>
+                        <p>Discover the process that farmers use in their day to day farming activities, from planting to harvesting.</p>
+                        <a href="#" class="btn btn-primary">Read more</a>
+                    </div>
+                </article>
+
+                <div class="side-posts">
+                    <article class="card mini-post reveal">
+                        <div class="thumb" data-emoji="&#128293;"><img src="./assets/roasting.jpg" alt="Coffee roasting" loading="lazy" onerror="this.remove()"></div>
+                        <div>
+                            <span class="tag">Roasting</span>
+                            <h4>The art of roasting the perfect beans</h4>
+                            <small>April 8, 2026 &middot; 5 min read &middot; By Eric</small>
+                        </div>
+                    </article>
+                    <article class="card mini-post reveal">
+                        <div class="thumb" data-emoji="&#9881;"><img src="./assets/coffee_grinds.jpg" alt="Coffee grinding" loading="lazy" onerror="this.remove()"></div>
+                        <div>
+                            <span class="tag">Grinding</span>
+                            <h4>Coffee grinds: find your perfect size</h4>
+                            <small>June 16, 2026 &middot; 8 min read &middot; By Rose</small>
+                        </div>
+                    </article>
+                    <article class="card mini-post reveal">
+                        <div class="thumb" data-emoji="&#9878;"><img src="./assets/scale.jpg" alt="Coffee scale" loading="lazy" onerror="this.remove()"></div>
+                        <div>
+                            <span class="tag">Brewing</span>
+                            <h4>Coffee scale: precise measurements</h4>
+                            <small>June 16, 2026 &middot; 8 min read &middot; By Tom</small>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Articles + Sidebar -->
+    <section class="section" id="articles">
+        <div class="container">
+            <div class="section-title reveal">
+                <span>Articles</span>
+                <h2>Latest articles</h2>
+                <p>Check what farmers are saying about the coffee industry</p>
+            </div>
+
+            <div class="blog-layout">
+                <div>
+                    <div class="filters" id="filters" role="tablist" aria-label="Filter by category">
+                        <button class="chip active" data-cat="all">All</button>
+                        <button class="chip" data-cat="Farming">Farming</button>
+                        <button class="chip" data-cat="Harvesting">Harvesting</button>
+                        <button class="chip" data-cat="Roasting">Roasting</button>
+                        <button class="chip" data-cat="Grinding">Grinding</button>
+                    </div>
+
+                    <div class="posts-grid" id="postsGrid"></div>
+                    <div class="empty" id="emptyState">
+                        <strong>No articles found</strong><br>Try a different search or category.
+                    </div>
+                </div>
+
+                <aside class="sidebar">
+                    <div class="sidebar-widget reveal">
+                        <h3>Search Articles</h3>
+                        <div class="search-box">
+                            <input type="search" id="searchinput" placeholder="Search articles..." aria-label="Search articles">
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget reveal">
+                        <h3>Categories</h3>
+                        <ul class="category-list" id="categoryList"></ul>
+                    </div>
+
+                    <div class="sidebar-widget reveal">
+                        <h3>Popular Posts</h3>
+                        <div class="popular-posts">
+                            <article class="popular-post">
+                                <div class="thumb" data-emoji="&#128241;"><img src="./assets/roast.jpg" alt="Coffee"></div>
+                                <div><h4>How to build a coffee audience through technology</h4><small>12 min read</small></div>
+                            </article>
+                            <article class="popular-post">
+                                <div class="thumb"><img src="./assets/farm.jpg" alt="Farming"></div>
+                                <div><h4>How to create an impact in the coffee industry as a new young farmer</h4><small>9 min read</small></div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <div class="sidebar-widget reveal">
+                        <h3>Tags</h3>
+                        <div class="tags-wrap">
+                            <a href="#articles">Blog</a><a href="#articles">Coffee</a><a href="#articles">Farming</a><a href="#articles">Roasting</a><a href="#articles">Grinding</a>
+                        </div>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section" id="newsletter">
+        <div class="container">
+            <div class="newsletter reveal">
+                <h2>Subscribe to our weekly newsletter</h2>
+                <p>Get the latest blog posts, creative ideas and other coffee insights, straight to your inbox.</p>
+                <form class="newsletter-form" id="newsletterForm" novalidate>
+                    <input type="email" id="newsletterEmail" placeholder="Enter your email address" aria-label="Email address" required>
+                    <button type="submit" class="btn btn-primary">Subscribe Now</button>
+                </form>
+                <p id="newsletterMessage" role="status"></p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer" id="footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <h3>Qahua Coffee Consultancy</h3>
+                <p>We are a coffee consultancy that helps farmers and coffee enthusiasts know more about coffee, from origin to excellence.</p>
+                <div class="socials">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">ig</a>
+                    <a href="#" aria-label="X">x</a>
+                    <a href="#" aria-label="LinkedIn">in</a>
+                    <a href="#" aria-label="TikTok">tk</a>
+                </div>
+            </div>
+            <div>
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#featured">Featured</a></li>
+                    <li><a href="#articles">Articles</a></li>
+                    <li><a href="#newsletter">Newsletter</a></li>
+                    <li><a href="#footer">Contact</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Categories</h4>
+                <ul class="footer-links">
+                    <li><a href="#articles" data-cat-link="Farming">Farming</a></li>
+                    <li><a href="#articles" data-cat-link="Harvesting">Harvesting</a></li>
+                    <li><a href="#articles" data-cat-link="Roasting">Roasting</a></li>
+                    <li><a href="#articles" data-cat-link="Grinding">Grinding</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4>Contact us</h4>
+                <ul class="footer-links">
+                    <li><a href="mailto:info@quahua.org">info@quahua.org</a></li>
+                    <li><a href="tel:0712345678">0712345678</a></li>
+                    <li>123 Main Street, City</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">&copy; 2026 Qahua Coffee Consultancy. All rights reserved.</div>
+    </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Back to top">&uarr;</button>
+
+<script>
+document.documentElement.classList.add('js');
+
+/* ---------- Data ---------- */
+const posts = [
+    {title:'The Coffee Plant',cat:'Farming',date:'March 4, 2026',read:'15 min read',by:'Admin',img:'coffee_plant.jpg',emoji:'🌱',text:'Discover the process that farmers use in their day to day farming activities, from planting to harvesting.'},
+    {title:'Picking Ripe Cherries at the Right Time',cat:'Harvesting',date:'March 22, 2026',read:'7 min read',by:'Grace',img:'cherry.jpg',emoji:'🍒',text:'Selective picking versus strip picking, and why timing decides the sweetness of your final cup.'},
+    {title:'The Art of Roasting the Perfect Beans',cat:'Roasting',date:'April 8, 2026',read:'5 min read',by:'Eric',img:'roasting.jpg',emoji:'🔥',text:'Learn how the professionals roast their beans to perfection, from light to dark.'},
+    {title:'Coffee Grinds Explained',cat:'Grinding',date:'June 16, 2026',read:'8 min read',by:'Rose',img:'coffee_grinds.jpg',emoji:'⚙️',text:'Learn the difference in coffee grinds and how to grind to your expectations.'},
+    {title:'Soil, Shade and Rainfall: Growing Better Coffee',cat:'Farming',date:'July 2, 2026',read:'10 min read',by:'Admin',img:'conditions.jpg',emoji:'🌍',text:'The growing conditions that shape flavour, and how small farms can improve their yield.'},
+    {title:'Drying and Processing After Harvest',cat:'Harvesting',date:'July 19, 2026',read:'9 min read',by:'Lizzy',img:'drying.jpg',emoji:'☀️',text:'Washed, natural or honey? A simple look at how processing changes taste.'}
+];
+const cats = ['Farming','Harvesting','Roasting','Grinding'];
+
+/* ---------- Render posts ---------- */
+const grid = document.getElementById('postsGrid');
+grid.innerHTML = posts.map(p => `
+  <article class="card post-card reveal" data-title="${p.title}" data-cat="${p.cat}">
+    <div class="thumb" data-emoji="${p.emoji}">
+      <img src="./assets/${p.img}" alt="${p.title}" loading="lazy" onerror="this.remove()">
+    </div>
+    <div class="card-body">
+      <span class="tag">${p.cat}</span>
+      <div class="meta"><span>${p.date}</span><span>${p.read}</span><span>By ${p.by}</span></div>
+      <h3>${p.title}</h3>
+      <p>${p.text}</p>
+      <a href="#" class="read-more">Read more <span>&rarr;</span></a>
+    </div>
+  </article>`).join('');
+
+document.getElementById('categoryList').innerHTML = cats.map(c =>
+  `<li data-cat="${c}">${c} <span>${String(posts.filter(p => p.cat === c).length).padStart(2,'0')}</span></li>`).join('');
+
+/* ---------- Elements ---------- */
+const menuBtn = document.getElementById('menuBtn');
+const navLinks = document.getElementById('navLinks');
+const navAnchors = navLinks.querySelectorAll('a');
+const sections = document.querySelectorAll('main section[id]');
+const searchInput = document.getElementById('searchinput');
+const postCards = document.querySelectorAll('.post-card');
+const emptyState = document.getElementById('emptyState');
+const chips = document.querySelectorAll('.chip');
+const progress = document.getElementById('progress');
+const toTop = document.getElementById('toTop');
+
+/* ---------- Mobile menu ---------- */
+menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('show');
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.innerHTML = open ? '&#10005;' : '&#9776;';
+});
+navAnchors.forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('show');
+    menuBtn.innerHTML = '&#9776;';
+    menuBtn.setAttribute('aria-expanded', false);
+}));
+
+/* ---------- Active nav + scroll effects ---------- */
+function setActiveNav(){
+    let current = 'home';
+    sections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 140) current = section.id;
+    });
+    if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 4) current = 'footer';
+    navAnchors.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + current);
+    });
+}
+function onScroll(){
+    setActiveNav();
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    toTop.classList.toggle('show', window.scrollY > 600);
+}
+window.addEventListener('scroll', onScroll, {passive:true});
+onScroll();
+toTop.addEventListener('click', () => window.scrollTo({top:0, behavior:'smooth'}));
+
+/* ---------- Reveal on scroll ---------- */
+const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+        if (e.isIntersecting){ e.target.classList.add('show'); observer.unobserve(e.target); }
+    });
+}, {threshold:.12});
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ---------- Search + category filter ---------- */
+let activeCat = 'all';
+function applyFilters(){
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    postCards.forEach(card => {
+        const matchText = card.dataset.title.toLowerCase().includes(q) || card.textContent.toLowerCase().includes(q);
+        const matchCat = activeCat === 'all' || card.dataset.cat === activeCat;
+        const show = matchText && matchCat;
+        card.classList.toggle('hidden', !show);
+        if (show) visible++;
+    });
+    emptyState.classList.toggle('show', visible === 0);
+}
+function setCategory(cat){
+    activeCat = cat;
+    chips.forEach(c => c.classList.toggle('active', c.dataset.cat === cat));
+    applyFilters();
+}
+searchInput.addEventListener('input', applyFilters);
+chips.forEach(chip => chip.addEventListener('click', () => setCategory(chip.dataset.cat)));
+document.querySelectorAll('#categoryList li').forEach(li => li.addEventListener('click', () => {
+    setCategory(li.dataset.cat);
+    document.getElementById('articles').scrollIntoView({behavior:'smooth'});
+}));
+document.querySelectorAll('[data-cat-link]').forEach(a => a.addEventListener('click', () => setCategory(a.dataset.catLink)));
+
+/* ---------- Newsletter ---------- */
+const form = document.getElementById('newsletterForm');
+const msg = document.getElementById('newsletterMessage');
+const email = document.getElementById('newsletterEmail');
+let msgTimer;
+form.addEventListener('submit', e => {
+    e.preventDefault();
+    const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+    msg.classList.toggle('error', !valid);
+    msg.textContent = valid ? 'Thank you for subscribing to our newsletter! ☕' : 'Please enter a valid email address.';
+    msg.style.display = 'block';
+    if (valid) form.reset();
+    clearTimeout(msgTimer);
+    msgTimer = setTimeout(() => msg.style.display = 'none', 5000);
+});
+</script>
+</body>
+</html>
